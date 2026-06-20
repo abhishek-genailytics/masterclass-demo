@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priya Menon — Branding &amp; Packaging for Food Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Open Sans', -apple-system, sans-serif; color: #43372E; background: #F5EBDD; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    * { box-sizing: border-box; }
+    ::selection { background: #E7C2A8; color: #43372E; }
+
+    @keyframes pmBlink {
+      0%, 80%, 100% { opacity: 0.3; }
+      40% { opacity: 1; }
+    }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(245,235,221,0.82); border-bottom: 1px solid #E6D7C4; }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 14px clamp(20px,5vw,40px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-logo { font-family: Georgia, serif; font-size: 19px; color: #43372E; text-decoration: none; letter-spacing: -0.01em; display: flex; align-items: center; gap: 9px; }
+    .nav-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #BF5E3C; color: #FBF5EC; font-size: 12px; font-weight: 700; font-family: 'Open Sans', sans-serif; letter-spacing: 0.02em; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px,3vw,30px); font-size: 14px; }
+    .nav-link { color: #6B5D51; text-decoration: none; font-weight: 600; transition: color 160ms; }
+    .nav-link:hover { color: #43372E; }
+    .nav-cta { color: #FBF5EC; background: #BF5E3C; text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 8px; transition: background 200ms cubic-bezier(0.22,1,0.36,1); }
+    .nav-cta:hover { background: #A54E30; }
+
+    /* Buttons */
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #BF5E3C; color: #FBF5EC; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 24px; border-radius: 8px; box-shadow: 0 8px 18px rgba(191,94,60,0.22); transition: transform 200ms cubic-bezier(0.22,1,0.36,1), background 200ms; }
+    .btn-primary:hover { background: #A54E30; transform: translateY(-1px); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #43372E; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 24px; border-radius: 8px; border: 1px solid #D9C7B1; transition: border-color 200ms, transform 200ms cubic-bezier(0.22,1,0.36,1); }
+    .btn-secondary:hover { border-color: #BF5E3C; transform: translateY(-1px); }
+
+    /* Work cards */
+    .work-article { background: #F5EBDD; border-radius: 14px; padding: clamp(26px,4vw,40px); display: flex; flex-wrap: wrap; gap: clamp(20px,4vw,48px); align-items: baseline; transition: transform 240ms cubic-bezier(0.22,1,0.36,1); }
+    .work-article:hover { transform: translateY(-3px); }
+
+    /* Form */
+    .form-input { width: 100%; font-family: 'Open Sans', sans-serif; font-size: 15px; color: #43372E; background: #FFFDFA; border: 1px solid #D9C7B1; border-radius: 8px; padding: 12px 14px; outline: none; transition: border-color 160ms, box-shadow 160ms; }
+    .form-input:focus { border-color: #BF5E3C; box-shadow: 0 0 0 3px rgba(191,94,60,0.16); }
+    .form-input.has-error { border-color: #B23A2E; }
+    textarea.form-input { resize: vertical; min-height: 108px; line-height: 1.55; }
+    .btn-submit { margin-top: 4px; width: 100%; font-family: 'Open Sans', sans-serif; font-weight: 600; font-size: 15px; color: #FBF5EC; background: #BF5E3C; border: none; border-radius: 8px; padding: 14px 26px; cursor: pointer; box-shadow: 0 8px 18px rgba(191,94,60,0.24); transition: background 200ms, transform 200ms cubic-bezier(0.22,1,0.36,1); }
+    .btn-submit:hover { background: #A54E30; transform: translateY(-1px); }
+    .btn-submit:active { transform: scale(0.99); }
+
+    /* Chat */
+    .chat-toggle { display: inline-flex; align-items: center; gap: 10px; background: #BF5E3C; color: #FBF5EC; border: none; border-radius: 999px; padding: 13px 20px 13px 15px; font-family: 'Open Sans', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; box-shadow: 0 10px 26px rgba(120,60,40,0.30); transition: background 200ms, transform 200ms cubic-bezier(0.22,1,0.36,1); }
+    .chat-toggle:hover { background: #A54E30; transform: translateY(-2px); }
+    .chat-close { flex: 0 0 auto; background: rgba(255,255,255,0.16); border: none; color: #FBF5EC; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px; line-height: 1; display: flex; align-items: center; justify-content: center; transition: background 160ms; }
+    .chat-close:hover { background: rgba(255,255,255,0.28); }
+    .chat-text-input { flex: 1; min-width: 0; font-family: 'Open Sans', sans-serif; font-size: 14px; color: #43372E; background: #FFFDFA; border: 1px solid #D9C7B1; border-radius: 999px; padding: 11px 16px; outline: none; transition: border-color 160ms, box-shadow 160ms; }
+    .chat-text-input:focus { border-color: #BF5E3C; box-shadow: 0 0 0 3px rgba(191,94,60,0.16); }
+    .chat-send { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: none; background: #BF5E3C; color: #FBF5EC; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 200ms; }
+    .chat-send:hover { background: #A54E30; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="nav-badge">PM</span>
+        Priya Menon
+      </a>
+      <div class="nav-links">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" style="max-width:1080px; margin:0 auto; padding:clamp(56px,9vw,104px) clamp(20px,5vw,40px) clamp(40px,6vw,64px);">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:clamp(32px,6vw,72px); justify-content:space-between;">
+      <div style="flex:1 1 460px; min-width:300px;">
+        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; color:#BF5E3C; margin-bottom:22px;">Branding &amp; packaging for food businesses</div>
+        <h1 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(40px,7vw,68px); line-height:1.08; letter-spacing:-0.02em; color:#3A2E25; margin:0 0 26px; text-wrap:balance;">
+          I do the design, so the bakers can keep baking.
+        </h1>
+        <p style="font-size:clamp(17px,2.1vw,19px); line-height:1.65; color:#6B5D51; max-width:34em; margin:0 0 34px; text-wrap:pretty;">
+          I'm Priya — a freelance graphic designer in Bengaluru working with small bakeries and cafes on branding, packaging, and the little details that make a place feel like itself.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px;">
+          <a href="#work" class="btn-primary">See selected work →</a>
+          <a href="#contact" class="btn-secondary">Start a project</a>
+        </div>
+      </div>
+
+      <!-- Hero image with seal badge -->
+      <div style="flex:1 1 380px; min-width:280px; max-width:520px; position:relative;">
+        <img
+          src="wholesalebreadsuppliers.jpg"
+          alt="Artisan breads and baked goods on a rustic wooden surface"
+          style="display:block; width:100%; height:clamp(280px,40vw,440px); object-fit:cover; border-radius:16px; box-shadow:0 16px 40px rgba(60,40,25,0.18);"
+        >
+        <!-- Circular seal badge overlaid on image -->
+        <div style="position:absolute; bottom:-20px; right:20px; background:#F5EBDD; border-radius:50%; padding:6px; box-shadow:0 8px 24px rgba(60,40,25,0.18);">
+          <svg viewBox="0 0 200 200" width="120" height="120" role="img" aria-label="Made by hand in Bengaluru since 2020">
+            <defs>
+              <path id="pmSeal" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"></path>
+            </defs>
+            <circle cx="100" cy="100" r="94" fill="none" stroke="#BF5E3C" stroke-width="1.5"></circle>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="#D9A98D" stroke-width="1"></circle>
+            <text font-family="'Open Sans',sans-serif" font-size="11.2" font-weight="700" letter-spacing="2.4" fill="#BF5E3C">
+              <textPath href="#pmSeal" startOffset="0">MADE BY HAND IN BENGALURU · SINCE 2020 · </textPath>
+            </text>
+            <text x="100" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#3A2E25" letter-spacing="1">PM</text>
+            <text x="100" y="118" text-anchor="middle" font-family="'Open Sans',sans-serif" font-size="9" font-weight="700" letter-spacing="2.6" fill="#9A8978">STUDIO</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credibility strip -->
+    <div style="margin-top:clamp(40px,6vw,64px); padding-top:26px; border-top:1px solid #E6D7C4; display:flex; flex-wrap:wrap; gap:clamp(20px,5vw,52px);">
+      <div>
+        <div style="font-family:Georgia,serif; font-size:30px; color:#BF5E3C; line-height:1;">6 yrs</div>
+        <div style="font-size:13px; color:#8A7B6C; margin-top:6px;">designing for food brands</div>
+      </div>
+      <div>
+        <div style="font-family:Georgia,serif; font-size:30px; color:#BF5E3C; line-height:1;">14</div>
+        <div style="font-size:13px; color:#8A7B6C; margin-top:6px;">bakeries &amp; cafes branded</div>
+      </div>
+      <div>
+        <div style="font-family:Georgia,serif; font-size:30px; color:#BF5E3C; line-height:1;">9</div>
+        <div style="font-size:13px; color:#8A7B6C; margin-top:6px;">Instagram template kits</div>
+      </div>
+      <div>
+        <div style="font-family:Georgia,serif; font-size:30px; color:#BF5E3C; line-height:1;">→ print</div>
+        <div style="font-size:13px; color:#8A7B6C; margin-top:6px;">concept through production</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" style="background:#EFE2D0;">
+    <div style="max-width:1080px; margin:0 auto; padding:clamp(64px,9vw,108px) clamp(20px,5vw,40px); display:flex; flex-wrap:wrap; gap:clamp(36px,6vw,80px);">
+      <div style="flex:1 1 240px; min-width:200px;">
+        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; color:#BF5E3C;">About me</div>
+        <h2 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,40px); line-height:1.12; letter-spacing:-0.01em; color:#3A2E25; margin:16px 0 0;">A designer who actually likes a print proof.</h2>
+      </div>
+      <div style="flex:2 1 420px; min-width:300px;">
+        <p style="font-size:clamp(16px,1.9vw,18px); line-height:1.7; color:#5C4F44; margin:0 0 18px; text-wrap:pretty;">
+          For six years I've helped small bakeries, cafes, and neighborhood food brands build warm, memorable identities — fourteen of them so far, across <strong style="color:#43372E; font-weight:600;">Bengaluru and Mysore</strong>.
+        </p>
+        <p style="font-size:clamp(16px,1.9vw,18px); line-height:1.7; color:#5C4F44; margin:0 0 18px; text-wrap:pretty;">
+          Most of my clients don't have an in-house designer, so for a while, I become theirs. I work with owners from the first mood board all the way to the proofs at the packaging vendor — managing the printers, the signage, and the bits no one warns you about.
+        </p>
+        <p style="font-size:clamp(16px,1.9vw,18px); line-height:1.7; color:#5C4F44; margin:0; text-wrap:pretty;">
+          I started out as a junior designer at Studio Saffron before going freelance in 2020. I trained at Srishti Institute of Art, Design and Technology here in Bengaluru.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section style="max-width:1080px; margin:0 auto; padding:clamp(64px,9vw,108px) clamp(20px,5vw,40px);">
+    <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; color:#BF5E3C;">What I do</div>
+    <h2 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,40px); line-height:1.12; letter-spacing:-0.01em; color:#3A2E25; margin:14px 0 clamp(32px,5vw,48px); max-width:18em;">Everything a small food brand needs to look like itself.</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:clamp(16px,2.5vw,24px);">
+      <div style="background:#FBF5EC; border:1px solid #E6D7C4; border-radius:12px; padding:28px;">
+        <div style="font-family:Georgia,serif; font-size:22px; color:#BF5E3C; margin-bottom:14px;">01</div>
+        <h3 style="font-family:'Open Sans',sans-serif; font-weight:700; font-size:18px; color:#3A2E25; margin:0 0 9px;">Brand identities</h3>
+        <p style="font-size:15px; line-height:1.6; color:#6B5D51; margin:0;">Logos, signage, and the full visual language that makes a place recognizable from across the street.</p>
+      </div>
+      <div style="background:#FBF5EC; border:1px solid #E6D7C4; border-radius:12px; padding:28px;">
+        <div style="font-family:Georgia,serif; font-size:22px; color:#BF5E3C; margin-bottom:14px;">02</div>
+        <h3 style="font-family:'Open Sans',sans-serif; font-weight:700; font-size:18px; color:#3A2E25; margin:0 0 9px;">Packaging</h3>
+        <p style="font-size:15px; line-height:1.6; color:#6B5D51; margin:0;">Bags, boxes, labels, and wraps designed to survive the real world — and the realities of the print vendor.</p>
+      </div>
+      <div style="background:#FBF5EC; border:1px solid #E6D7C4; border-radius:12px; padding:28px;">
+        <div style="font-family:Georgia,serif; font-size:22px; color:#BF5E3C; margin-bottom:14px;">03</div>
+        <h3 style="font-family:'Open Sans',sans-serif; font-weight:700; font-size:18px; color:#3A2E25; margin:0 0 9px;">Menus</h3>
+        <p style="font-size:15px; line-height:1.6; color:#6B5D51; margin:0;">Menus that are easy to read, easy to update, and feel like the rest of the brand instead of an afterthought.</p>
+      </div>
+      <div style="background:#FBF5EC; border:1px solid #E6D7C4; border-radius:12px; padding:28px;">
+        <div style="font-family:Georgia,serif; font-size:22px; color:#BF5E3C; margin-bottom:14px;">04</div>
+        <h3 style="font-family:'Open Sans',sans-serif; font-weight:700; font-size:18px; color:#3A2E25; margin:0 0 9px;">Instagram template kits</h3>
+        <p style="font-size:15px; line-height:1.6; color:#6B5D51; margin:0;">Repeatable post systems your own team can run every week — long after I've handed them over.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="work" style="background:#3A2E25;">
+    <div style="max-width:1080px; margin:0 auto; padding:clamp(64px,9vw,108px) clamp(20px,5vw,40px);">
+      <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; color:#E8A87E;">Selected work</div>
+      <h2 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(28px,4vw,40px); line-height:1.12; letter-spacing:-0.01em; color:#F5EBDD; margin:14px 0 clamp(36px,5vw,52px); max-width:16em;">A few brands I've helped grow.</h2>
+
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <article class="work-article">
+          <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:10px; min-width:140px;">
+            <span style="font-family:Georgia,serif; font-size:15px; color:#BF5E3C;">01</span>
+            <span style="display:inline-block; align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8A7B6C; border:1px solid #D9C7B1; border-radius:999px; padding:4px 11px;">Full rebrand · 2020–22</span>
+          </div>
+          <div style="flex:1 1 360px; min-width:280px;">
+            <h3 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(24px,3.4vw,32px); color:#3A2E25; margin:0 0 12px; letter-spacing:-0.01em;">The Local Loaf</h3>
+            <p style="font-size:16px; line-height:1.65; color:#5C4F44; margin:0; text-wrap:pretty;">A full rebrand — logo, packaging for the bread and pastry lines, and in-store signage. The packaging became a recognizable part of the brand as it grew from a single outlet to four.</p>
+          </div>
+        </article>
+
+        <article class="work-article">
+          <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:10px; min-width:140px;">
+            <span style="font-family:Georgia,serif; font-size:15px; color:#BF5E3C;">02</span>
+            <span style="display:inline-block; align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8A7B6C; border:1px solid #D9C7B1; border-radius:999px; padding:4px 11px;">Menu · Social</span>
+          </div>
+          <div style="flex:1 1 360px; min-width:280px;">
+            <h3 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(24px,3.4vw,32px); color:#3A2E25; margin:0 0 12px; letter-spacing:-0.01em;">Cafe Marigold</h3>
+            <p style="font-size:16px; line-height:1.65; color:#5C4F44; margin:0; text-wrap:pretty;">A menu redesign paired with an Instagram template system the cafe's own team has run every week since handoff — no designer required.</p>
+          </div>
+        </article>
+
+        <article class="work-article">
+          <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:10px; min-width:140px;">
+            <span style="font-family:Georgia,serif; font-size:15px; color:#BF5E3C;">03</span>
+            <span style="display:inline-block; align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8A7B6C; border:1px solid #D9C7B1; border-radius:999px; padding:4px 11px;">Logo · Packaging</span>
+          </div>
+          <div style="flex:1 1 360px; min-width:280px;">
+            <h3 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(24px,3.4vw,32px); color:#3A2E25; margin:0 0 12px; letter-spacing:-0.01em;">Bloom &amp; Batter</h3>
+            <p style="font-size:16px; line-height:1.65; color:#5C4F44; margin:0; text-wrap:pretty;">Identity and packaging for a home bakery that went from weekend orders to a full-time business within a year of the rebrand.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="max-width:1080px; margin:0 auto; padding:clamp(64px,10vw,120px) clamp(20px,5vw,40px);">
+    <div style="text-align:center; margin-bottom:clamp(32px,5vw,44px);">
+      <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; color:#BF5E3C;">Let's talk</div>
+      <h2 style="font-family:Georgia,serif; font-weight:400; font-size:clamp(30px,5vw,52px); line-height:1.1; letter-spacing:-0.02em; color:#3A2E25; margin:16px auto 18px; max-width:14em; text-wrap:balance;">Got a bakery that deserves better packaging?</h2>
+      <p style="font-size:clamp(16px,2vw,18px); line-height:1.6; color:#6B5D51; max-width:30em; margin:0 auto;">Tell me what you're building. I take on a handful of projects at a time, and I'd love to hear about yours.</p>
+    </div>
+
+    <div style="max-width:580px; margin:0 auto; background:#FBF5EC; border:1px solid #E6D7C4; border-radius:16px; padding:clamp(24px,4vw,40px); box-shadow:0 12px 30px rgba(120,80,50,0.07);">
+
+      <!-- Contact form -->
+      <form id="contact-form" novalidate style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:flex; flex-wrap:wrap; gap:18px;">
+          <div style="flex:1 1 200px; min-width:180px;">
+            <label for="cf-name" style="display:block; font-size:13px; font-weight:600; color:#6B5D51; margin-bottom:7px;">Your name</label>
+            <input id="cf-name" type="text" placeholder="e.g. Anjali from The Local Loaf" class="form-input">
+            <div id="cf-name-err" class="hidden" style="font-size:12.5px; color:#B23A2E; margin-top:6px;"></div>
+          </div>
+          <div style="flex:1 1 200px; min-width:180px;">
+            <label for="cf-email" style="display:block; font-size:13px; font-weight:600; color:#6B5D51; margin-bottom:7px;">Email</label>
+            <input id="cf-email" type="email" placeholder="you@yourbakery.com" class="form-input">
+            <div id="cf-email-err" class="hidden" style="font-size:12.5px; color:#B23A2E; margin-top:6px;"></div>
+          </div>
+        </div>
+        <div>
+          <label for="cf-message" style="display:block; font-size:13px; font-weight:600; color:#6B5D51; margin-bottom:7px;">What do you want me to design?</label>
+          <textarea id="cf-message" rows="4" placeholder="A new bakery opening next month — need a logo, packaging, and a menu. Here's the vibe…" class="form-input"></textarea>
+          <div id="cf-msg-err" class="hidden" style="font-size:12.5px; color:#B23A2E; margin-top:6px;"></div>
+        </div>
+        <button type="submit" class="btn-submit">Send it over →</button>
+        <p style="text-align:center; font-size:13px; color:#9A8978; margin:2px 0 0;">Prefer email? <a href="mailto:priya.menon.design@gmail.com" style="color:#BF5E3C; font-weight:600; text-decoration:none;">priya.menon.design@gmail.com</a> · <a href="https://instagram.com/priyamenon.design" target="_blank" rel="noopener" style="color:#BF5E3C; font-weight:600; text-decoration:none;">@priyamenon.design</a></p>
+      </form>
+
+      <!-- Success state -->
+      <div id="contact-success" class="hidden" style="text-align:center; padding:18px 8px;">
+        <div style="width:52px; height:52px; margin:0 auto 18px; border-radius:50%; background:#BF5E3C; color:#FBF5EC; display:flex; align-items:center; justify-content:center; font-size:26px; line-height:1;">✓</div>
+        <h3 style="font-family:Georgia,serif; font-weight:400; font-size:26px; color:#3A2E25; margin:0 0 10px;">Thanks, <span id="success-name"></span> — it's on its way.</h3>
+        <p style="font-size:16px; line-height:1.6; color:#6B5D51; max-width:30em; margin:0 auto;">I read every note myself and usually reply within a couple of days. Talk soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid #E6D7C4;">
+    <div style="max-width:1080px; margin:0 auto; padding:28px clamp(20px,5vw,40px); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+      <span style="font-family:Georgia,serif; font-size:15px; color:#43372E;">Priya Menon</span>
+      <span style="font-size:13px; color:#9A8978;">Branding &amp; packaging for food businesses · Bengaluru, India</span>
+    </div>
+  </footer>
+
+  <!-- CHAT WIDGET -->
+  <div style="position:fixed; right:clamp(16px,3vw,28px); bottom:clamp(16px,3vw,28px); z-index:80; font-family:'Open Sans',sans-serif;">
+
+    <button id="chat-btn" class="chat-toggle" aria-label="Open chat">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.18);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBF5EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.6-.8L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"></path></svg>
+      </span>
+      Let's talk
+    </button>
+
+    <div id="chat-window" class="hidden" style="width:min(360px, calc(100vw - 32px)); height:min(520px, calc(100vh - 48px)); display:flex; flex-direction:column; background:#F5EBDD; border:1px solid #E0CDB6; border-radius:18px; overflow:hidden; box-shadow:0 24px 60px rgba(60,40,25,0.28);">
+
+      <div style="display:flex; align-items:center; gap:12px; padding:14px 16px; background:#BF5E3C; color:#FBF5EC;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:#FBF5EC; color:#BF5E3C; font-weight:700; font-size:14px; flex:0 0 auto;">PM</span>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; font-size:15px; line-height:1.2;">Priya's studio</div>
+          <div style="font-size:12px; opacity:0.85; line-height:1.3;">Ask about branding, packaging &amp; more</div>
+        </div>
+        <button id="chat-close-btn" class="chat-close" aria-label="Close chat">✕</button>
+      </div>
+
+      <div id="chat-body" style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:flex-start;">
+          <div style="max-width:82%; background:#FFFDFA; color:#43372E; border:1px solid #E6D7C4; padding:10px 13px; border-radius:14px 14px 14px 4px; font-size:14px; line-height:1.5; text-wrap:pretty;">Hi! I'm Priya's studio assistant. Tell me about your bakery or cafe and what you're hoping to design — branding, packaging, menus, or Instagram templates.</div>
+        </div>
+      </div>
+
+      <div id="chat-typing" class="hidden" style="padding:0 16px 8px;">
+        <div style="display:flex; justify-content:flex-start;">
+          <div style="background:#FFFDFA; border:1px solid #E6D7C4; padding:13px 15px; border-radius:14px 14px 14px 4px; display:flex; gap:5px; align-items:center;">
+            <span style="width:7px; height:7px; border-radius:50%; background:#C39A82; display:inline-block; animation:pmBlink 1.2s infinite;"></span>
+            <span style="width:7px; height:7px; border-radius:50%; background:#C39A82; display:inline-block; animation:pmBlink 1.2s infinite 0.2s;"></span>
+            <span style="width:7px; height:7px; border-radius:50%; background:#C39A82; display:inline-block; animation:pmBlink 1.2s infinite 0.4s;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #E0CDB6; padding:10px; display:flex; gap:8px; align-items:center; background:#F5EBDD;">
+        <input id="chat-input" type="text" placeholder="Type a message…" class="chat-text-input">
+        <button id="chat-send-btn" class="chat-send" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBF5EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Contact form ──────────────────────────────────────────────
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name    = document.getElementById('cf-name').value.trim();
+      const email   = document.getElementById('cf-email').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+      let ok = true;
+
+      function field(errId, inputId, msg) {
+        const err = document.getElementById(errId);
+        const inp = document.getElementById(inputId);
+        if (msg) {
+          err.textContent = msg;
+          err.classList.remove('hidden');
+          inp.classList.add('has-error');
+          ok = false;
+        } else {
+          err.classList.add('hidden');
+          inp.classList.remove('has-error');
+        }
+      }
+
+      field('cf-name-err',  'cf-name',    name    ? '' : 'Please add your name.');
+      field('cf-email-err', 'cf-email',   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Please add a valid email address.');
+      field('cf-msg-err',   'cf-message', message ? '' : 'Tell me a little about the project.');
+
+      if (!ok) return;
+      form.classList.add('hidden');
+      document.getElementById('success-name').textContent = name;
+      document.getElementById('contact-success').classList.remove('hidden');
+    });
+
+    // ── Chat widget ───────────────────────────────────────────────
+    let chatLoading = false;
+    const chatMessages = [
+      { role: 'assistant', content: "Hi! I'm Priya's studio assistant. Tell me about your bakery or cafe and what you're hoping to design — branding, packaging, menus, or Instagram templates." }
+    ];
+
+    const chatBtn     = document.getElementById('chat-btn');
+    const chatWindow  = document.getElementById('chat-window');
+    const chatClose   = document.getElementById('chat-close-btn');
+    const chatBody    = document.getElementById('chat-body');
+    const chatInput   = document.getElementById('chat-input');
+    const chatTyping  = document.getElementById('chat-typing');
+    const chatSendBtn = document.getElementById('chat-send-btn');
+
+    function openChat() {
+      chatBtn.classList.add('hidden');
+      chatWindow.classList.remove('hidden');
+      scrollChat();
+      chatInput.focus();
+    }
+    function closeChat() {
+      chatWindow.classList.add('hidden');
+      chatBtn.classList.remove('hidden');
+    }
+    chatBtn.addEventListener('click', openChat);
+    chatClose.addEventListener('click', closeChat);
+    chatSendBtn.addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+    });
+
+    function scrollChat() {
+      setTimeout(() => { chatBody.scrollTop = chatBody.scrollHeight; }, 60);
+    }
+
+    function appendBubble(role, content) {
+      const wrap   = document.createElement('div');
+      wrap.style.cssText = 'display:flex; justify-content:' + (role === 'user' ? 'flex-end' : 'flex-start') + ';';
+      const bubble = document.createElement('div');
+      bubble.style.cssText = role === 'user'
+        ? 'max-width:82%; background:#BF5E3C; color:#FBF5EC; padding:10px 13px; border-radius:14px 14px 4px 14px; font-size:14px; line-height:1.5; text-wrap:pretty;'
+        : 'max-width:82%; background:#FFFDFA; color:#43372E; border:1px solid #E6D7C4; padding:10px 13px; border-radius:14px 14px 14px 4px; font-size:14px; line-height:1.5; text-wrap:pretty;';
+      bubble.textContent = content;
+      wrap.appendChild(bubble);
+      chatBody.appendChild(wrap);
+      scrollChat();
+    }
+
+    async function sendChat() {
+      const text = chatInput.value.trim();
+      if (!text || chatLoading) return;
+      chatMessages.push({ role: 'user', content: text });
+      appendBubble('user', text);
+      chatInput.value = '';
+      chatLoading = true;
+      chatTyping.classList.remove('hidden');
+      scrollChat();
+
+      const persona = "You are the friendly studio assistant for Priya Menon, a freelance graphic designer in Bengaluru who designs branding, packaging, menus, and Instagram template kits for small bakeries and cafes. She has 6 years of experience and has branded 14 bakeries and cafes across Bengaluru and Mysore. Selected work: The Local Loaf (full rebrand; grew from 1 to 4 locations), Cafe Marigold (menu redesign and Instagram templates), and Bloom & Batter (logo and packaging for a home bakery that went full-time). She works with owners from the first mood board through to print production. Contact: priya.menon.design@gmail.com and Instagram @priyamenon.design. Help visitors understand Priya's services, process, and how to start a project, and gently encourage them to send a note. Be warm, concrete, and brief — 1 to 3 short sentences, builder-to-builder, no corporate speak. Never invent pricing, timelines, or availability; if asked, invite them to email Priya. Do not use markdown or emoji.";
+      const transcript = chatMessages.map(m => (m.role === 'user' ? 'Visitor: ' : 'Assistant: ') + m.content).join('\n');
+      const prompt = persona + '\n\nConversation so far:\n' + transcript + '\n\nWrite only the Assistant\'s next reply.';
+
+      let reply = '';
+      try {
+        if (window.claude && window.claude.complete) {
+          reply = await window.claude.complete(prompt);
+        } else {
+          reply = "I can't reach the chat just now — email Priya at priya.menon.design@gmail.com and she'll get right back to you.";
+        }
+        reply = (reply || '').trim() || "Mind rephrasing that? You can also reach Priya at priya.menon.design@gmail.com.";
+      } catch (_) {
+        reply = "Something went wrong on my end — email priya.menon.design@gmail.com and Priya will reply personally.";
+      }
+
+      chatMessages.push({ role: 'assistant', content: reply });
+      chatTyping.classList.add('hidden');
+      appendBubble('assistant', reply);
+      chatLoading = false;
+    }
+  </script>
+</body>
+</html>
